@@ -1,0 +1,177 @@
+/* ==========================================================
+   AK Nirman Sewa: custom CSS (animations + small components)
+   Tailwind handles layout; this file handles motion.
+   ========================================================== */
+
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Components used with Tailwind ---------- */
+.btn-lime {
+  display: inline-block;
+  border-radius: 9999px;
+  background: #C8F169;
+  color: #0A2E24;
+  padding: 0.875rem 2rem;
+  font-weight: 700;
+  font-size: 1rem;
+  transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
+}
+.btn-lime:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -8px rgba(200, 241, 105, 0.55);
+}
+.btn-lime:focus-visible,
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #E6F76A;
+  outline-offset: 3px;
+}
+
+.nav-link {
+  position: relative;
+  padding: 0.5rem 0;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0.15rem;
+  height: 2px;
+  width: 100%;
+  background: #C8F169;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--ease-out);
+}
+.nav-link:hover::after { transform: scaleX(1); }
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  border: 1px solid #D9E6D5;
+  border-radius: 1.25rem;
+  background: #fff;
+  padding: 1.75rem;
+  transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out), border-color 0.35s;
+}
+.card:hover {
+  transform: translateY(-6px);
+  border-color: #3FB950;
+  box-shadow: 0 18px 36px -18px rgba(10, 46, 36, 0.35);
+}
+.icon-box {
+  display: flex;
+  height: 3.5rem;
+  width: 3.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.875rem;
+  background: #0A2E24;
+  transition: transform 0.35s var(--ease-out);
+}
+.card:hover .icon-box { transform: rotate(-6deg) scale(1.08); }
+
+/* ---------- Header ---------- */
+#siteHeader.is-scrolled { box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.55); }
+
+.mobile-menu {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.35s var(--ease-out), opacity 0.25s;
+}
+.mobile-menu > div { overflow: hidden; }
+.mobile-menu.is-open { grid-template-rows: 1fr; opacity: 1; }
+
+/* ---------- Keyframes ---------- */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes dropIn {
+  from { opacity: 0; transform: translateY(-34px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.4) rotate(-25deg); }
+  to   { opacity: 1; transform: scale(1) rotate(0); }
+}
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50%      { transform: translateY(-8px) rotate(-0.6deg); }
+}
+@keyframes sheen {
+  0%   { transform: translateX(-130%) skewX(-20deg); }
+  60%, 100% { transform: translateX(260%) skewX(-20deg); }
+}
+@keyframes roofDrift {
+  0%, 100% { transform: translateX(0); }
+  50%      { transform: translateX(-18px); }
+}
+
+/* ---------- Logo intro (plays once on load) ---------- */
+.logo-mark .a-chimney,
+.logo-mark .a-roof,
+.logo-mark .a-pick,
+.logo-mark .a-shovel {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation-fill-mode: forwards;
+}
+.logo-mark .a-roof    { animation: dropIn 0.7s var(--ease-out) 0.1s forwards; }
+.logo-mark .a-chimney { animation: dropIn 0.6s var(--ease-out) 0.35s forwards; }
+.logo-mark .a-pick    { animation: popIn 0.7s var(--ease-out) 0.5s forwards; }
+.logo-mark .a-shovel  { animation: popIn 0.7s var(--ease-out) 0.65s forwards; }
+
+/* ---------- Hero ---------- */
+.hero-in {
+  opacity: 0;
+  animation: fadeUp 0.9s var(--ease-out) forwards;
+  animation-delay: var(--d, 0ms);
+}
+.float-slow  { animation: floatSlow 7s ease-in-out infinite; }
+.badge-float { animation: floatY 4.5s ease-in-out infinite; }
+.roof-bg     { animation: roofDrift 12s ease-in-out infinite; }
+
+/* shiny sweep on the main button */
+.btn-shine { position: relative; overflow: hidden; }
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  animation: sheen 3.6s ease-in-out 1.6s infinite;
+}
+
+/* ---------- Scroll reveal (JS adds .is-visible) ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* ---------- Respect "reduce motion" ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+  .reveal, .hero-in,
+  .logo-mark .a-chimney, .logo-mark .a-roof, .logo-mark .a-pick, .logo-mark .a-shovel {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

@@ -246,3 +246,260 @@ button:focus-visible {
     transform: none !important;
   }
 }
+
+
+/* ==========================================================
+   AK Nirman Sewa: cinematic intro overlay
+   Timing comes from the CONFIG block at the top of intro.js
+   (it writes the --*-at / --*-dur variables below on #intro).
+   The values here are only fallbacks.
+   ========================================================== */
+
+#intro {
+  --drop-at: 1000ms;   --drop-dur: 1000ms;
+  --text-at: 2000ms;   --text-dur: 1500ms;
+  --reveal-at: 3500ms; --reveal-dur: 1500ms;
+  --leave-at: 5000ms;  --leave-dur: 1000ms;
+
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --curtain: cubic-bezier(0.76, 0, 0.24, 1);
+
+  --shift: 0px;        /* set by JS: logo offset so the logo starts centred */
+  --text-from: 100vw;  /* set by JS: distance the name travels in from the right */
+
+  display: none;
+}
+
+/* shown only while JS has marked the page as "intro active" */
+html.intro-active { overflow: hidden; height: 100%; }
+html.intro-active body { overflow: hidden; }
+html.intro-active #intro { display: block; }
+
+/* keep homepage animations waiting until the curtain lifts */
+html.intro-hold .hero-in,
+html.intro-hold .logo-mark .a-chimney,
+html.intro-hold .logo-mark .a-roof,
+html.intro-hold .logo-mark .a-pick,
+html.intro-hold .logo-mark .a-shovel {
+  animation-play-state: paused !important;
+}
+
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+  background: #061a14;
+  color: #fff;
+  font-family: 'Montserrat', system-ui, sans-serif;
+  clip-path: inset(0 0 0 0);
+  pointer-events: all;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* ---------- Step 1: cinematic background ---------- */
+.intro-bg {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background:
+    radial-gradient(60% 55% at 50% 48%, rgba(28, 84, 66, 0.85) 0%, rgba(10, 46, 36, 0.9) 45%, rgba(6, 26, 20, 1) 100%),
+    #0a2e24;
+}
+.intro-bg::before {            /* faint blueprint grid, fades towards the edges */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(200, 241, 105, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200, 241, 105, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 0%, transparent 70%);
+  mask-image: radial-gradient(circle at 50% 50%, #000 0%, transparent 70%);
+}
+.intro-bg::after {             /* vignette */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.45) 100%);
+}
+
+.intro-glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(120vw, 900px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  opacity: 0;
+  background: radial-gradient(circle, rgba(200, 241, 105, 0.22) 0%, rgba(63, 185, 80, 0.1) 35%, transparent 65%);
+  pointer-events: none;
+}
+
+/* ---------- layout ---------- */
+.intro-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+}
+.intro-lockup {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2.6vw, 28px);
+}
+
+/* ---------- Step 2: logo drop ---------- */
+.intro-logo-x {
+  position: relative;
+  flex: none;
+  transform: translate3d(var(--shift), 0, 0);
+}
+.intro-logo-y {
+  opacity: 0;
+  transform-origin: 50% 100%;
+  will-change: transform, opacity;
+}
+.intro-logo {
+  display: block;
+  height: clamp(56px, 13vw, 128px);
+  width: auto;
+  border-radius: 22%;
+  box-shadow: 0 0 0 1px rgba(200, 241, 105, 0.28), 0 14px 32px rgba(0, 0, 0, 0.45);
+}
+.intro-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 24%;
+  border: 2px solid rgba(200, 241, 105, 0.7);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- Step 3 + 4: name, rule, tagline ---------- */
+.intro-text {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: clamp(6px, 1vw, 10px);
+  white-space: nowrap;
+}
+.intro-name {
+  position: relative;
+  font-weight: 800;
+  font-size: clamp(17px, 4.7vw, 52px);
+  line-height: 1;
+  letter-spacing: 0.06em;
+  opacity: 0;
+  will-change: transform, opacity, filter;
+}
+.intro-name span { color: #c8f169; }
+.intro-name::after {           /* light sweep that runs across the letters */
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  color: transparent;
+  background: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, 0.95) 50%, transparent 58%) no-repeat;
+  background-size: 250% 100%;
+  background-position: 130% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  pointer-events: none;
+}
+.intro-rule {
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #e6f76a, #3fb950 70%, transparent);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+.intro-tag {
+  font-weight: 600;
+  font-size: clamp(7.5px, 1.95vw, 20px);
+  letter-spacing: 0.26em;
+  color: #a8cbbc;
+  opacity: 0;
+}
+
+/* ================= Animations (start when JS adds .is-run) ================= */
+#intro.is-run .intro-bg   { animation: introBg calc(var(--drop-at)) ease-out both; }
+#intro.is-run .intro-logo-y { animation: introDrop var(--drop-dur) linear var(--drop-at) both; }
+#intro.is-run .intro-logo { animation: introPulse var(--reveal-dur) ease-in-out var(--reveal-at) both; }
+#intro.is-run .intro-ring { animation: introRing 900ms ease-out calc(var(--drop-at) + var(--drop-dur) * 0.52) both; }
+#intro.is-run .intro-logo-x { animation: introShift calc(var(--text-dur) * 0.85) var(--expo) var(--text-at) both; }
+#intro.is-run .intro-name { animation: introNameIn var(--text-dur) var(--expo) var(--text-at) both; }
+#intro.is-run .intro-name::after { animation: introSheen 1300ms ease-in-out calc(var(--reveal-at) + 100ms) both; }
+#intro.is-run .intro-rule { animation: introRule 800ms var(--expo) var(--reveal-at) both; }
+#intro.is-run .intro-tag  { animation: introTag 800ms var(--expo) calc(var(--reveal-at) + 250ms) both; }
+#intro.is-run .intro-glow { animation: introGlow var(--reveal-dur) ease-in-out var(--reveal-at) both; }
+
+/* Step 5: content fades, then the curtain lifts to show the homepage */
+#intro.is-run .intro-stage { animation: introStageOut calc(var(--leave-dur) * 0.5) ease-in var(--leave-at) both; }
+#intro.is-run { animation: introWipe calc(var(--leave-dur) * 0.75) var(--curtain) calc(var(--leave-at) + var(--leave-dur) * 0.25) both; }
+
+@keyframes introBg { from { opacity: 0; } to { opacity: 1; } }
+
+/* gravity fall, squash on impact, one clear bounce and one small one */
+@keyframes introDrop {
+  0%   { opacity: 0; transform: translate3d(0, -75vh, 0) scale(0.96, 1.06); animation-timing-function: cubic-bezier(0.55, 0.05, 0.85, 0.4); }
+  10%  { opacity: 1; }
+  52%  { opacity: 1; transform: translate3d(0, 0, 0) scale(1.1, 0.88); animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
+  66%  { transform: translate3d(0, -30px, 0) scale(0.99, 1.02); animation-timing-function: cubic-bezier(0.55, 0.05, 0.85, 0.4); }
+  80%  { transform: translate3d(0, 0, 0) scale(1.04, 0.96); animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
+  90%  { transform: translate3d(0, -8px, 0) scale(1, 1); animation-timing-function: cubic-bezier(0.55, 0.05, 0.85, 0.4); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes introRing {
+  0%   { opacity: 0;    transform: scale(0.9); }
+  4%   { opacity: 0.65; transform: scale(0.92); }
+  100% { opacity: 0;    transform: scale(1.9); }
+}
+/* logo glides from the screen centre to its place beside the name */
+@keyframes introShift {
+  from { transform: translate3d(var(--shift), 0, 0); }
+  to   { transform: translate3d(0, 0, 0); }
+}
+@keyframes introNameIn {
+  from { opacity: 0; transform: translate3d(var(--text-from), 0, 0); filter: blur(10px); }
+  60%  { opacity: 1; }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
+}
+@keyframes introSheen {
+  from { background-position: 130% 0; }
+  to   { background-position: -30% 0; }
+}
+@keyframes introRule { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes introTag {
+  from { opacity: 0; transform: translate3d(0, 8px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes introGlow {
+  0%   { opacity: 0; transform: scale(0.8); }
+  45%  { opacity: 1; }
+  100% { opacity: 0.55; transform: scale(1); }
+}
+@keyframes introPulse {
+  0%, 100% { filter: drop-shadow(0 0 0 rgba(200, 241, 105, 0)); }
+  45%      { filter: drop-shadow(0 0 22px rgba(200, 241, 105, 0.55)); }
+}
+@keyframes introStageOut {
+  from { opacity: 1; transform: scale(1); filter: blur(0); }
+  to   { opacity: 0; transform: scale(1.05); filter: blur(6px); }
+}
+@keyframes introWipe {
+  from { clip-path: inset(0 0 0 0); }
+  to   { clip-path: inset(0 0 100% 0); }
+}
+
+/* safety net: if the script dies, the overlay still disappears */
+@keyframes introSafety { to { visibility: hidden; } }
+#intro:not(.is-run) { animation: introSafety 0s linear 8s both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html.intro-active #intro { display: none; }
+}

@@ -86,6 +86,77 @@ button:focus-visible {
 .mobile-menu > div { overflow: hidden; }
 .mobile-menu.is-open { grid-template-rows: 1fr; opacity: 1; }
 
+/* ---------- Stat / feature boxes (green bordered) ---------- */
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  text-align: center;
+  border: 2px solid #3FB950;
+  border-radius: 1.25rem;
+  background: var(--box-bg, #fff);
+  padding: 1.75rem 1rem;
+  transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out), border-color 0.35s;
+}
+.stat-card:hover {
+  transform: translateY(-6px);
+  border-color: #1E7A3C;
+  box-shadow: 0 18px 36px -18px rgba(10, 46, 36, 0.35);
+}
+.g-icon {
+  display: flex;
+  height: 3rem;
+  width: 3rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.875rem;
+  background: #0A2E24;
+  transition: transform 0.35s var(--ease-out);
+}
+.stat-card:hover .g-icon { transform: rotate(-6deg) scale(1.08); }
+.stat-num {
+  font-family: 'Montserrat', system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.25rem, 6vw, 3.25rem);
+  line-height: 1;
+  color: #0A2E24;
+}
+.stat-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #4B6358;
+}
+.why-title {
+  font-family: 'Montserrat', system-ui, sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #0A2E24;
+}
+.why-text {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #4B6358;
+}
+
+/* ---------- Project filter ---------- */
+.filter-btn {
+  border: 2px solid #C8F169;
+  border-radius: 9999px;
+  padding: 0.6rem 1.5rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #fff;
+  transition: background 0.25s, color 0.25s, transform 0.25s var(--ease-out);
+}
+.filter-btn:hover { transform: translateY(-2px); }
+.filter-btn.is-active { background: #C8F169; color: #0A2E24; }
+
+.proj.is-hidden { display: none; }
+.proj.is-showing { animation: fadeUp 0.6s var(--ease-out) both; }
+
 /* ---------- Keyframes ---------- */
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(28px); }

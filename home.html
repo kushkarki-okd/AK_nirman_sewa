@@ -170,7 +170,8 @@
 <noscript><style>#intro{display:none!important}html.intro-active{overflow:auto!important}</style></noscript>
 </head>
 
-<body class="bg-forest font-sans text-white antialiased">
+<!-- FIX: id="top" now lives on <body> (the very top of the page), not on the sticky logo link -->
+<body id="top" class="bg-forest font-sans text-white antialiased">
 
 <!-- ================= INTRO OVERLAY (removed by the intro script when it ends) ================= -->
 <div id="intro" aria-hidden="true">
@@ -257,8 +258,8 @@
 <header id="siteHeader" class="sticky top-0 z-50 border-b border-forest-700 bg-forest/95 backdrop-blur transition-shadow duration-300">
   <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
 
-    <!-- LOGO (animated mark + live-text wordmark) -->
-    <a href="#top" id="top" class="flex items-center gap-3" aria-label="AK Nirman Sewa, home">
+    <!-- LOGO (animated mark + live-text wordmark). FIX: id="top" removed from here -->
+    <a href="#top" class="flex items-center gap-3" aria-label="AK Nirman Sewa, home">
       <svg viewBox="50 30 500 365" class="logo-mark h-11 w-auto sm:h-[52px]" style="--logo-cut:#0A2E24" role="img" aria-label="AK Nirman Sewa logo mark">
         <g class="a-chimney"><rect x="404" y="70" width="36" height="64" rx="4" fill="#3FB950"/></g>
         <g class="a-roof"><path d="M60,206 L300,44 L540,206 L512,234 L300,92 L88,234 Z" transform="translate(0 6)" fill="url(#limeGrad)"/></g>
@@ -585,6 +586,86 @@
   </div>
 </section>
 
+<!-- ================= OUR PROCEDURE (dark green vertical timeline) ================= -->
+<section id="process" class="scroll-mt-20 bg-forest">
+  <div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-24">
+    <div class="grid gap-12 lg:grid-cols-[0.9fr_1.4fr] lg:gap-16">
+
+      <!-- heading (sticks on the left while you scroll the steps on desktop) -->
+      <div class="reveal flex flex-col gap-3 lg:sticky lg:top-28 lg:self-start">
+        <span class="font-display text-xs font-bold tracking-[0.25em] text-lime">OUR PROCEDURE</span>
+        <h2 class="font-display text-3xl font-extrabold leading-tight sm:text-[42px]">How we work</h2>
+        <p class="max-w-md text-base leading-relaxed text-mist sm:text-[17px]">From the first site visit to the finished building, every step is clear.</p>
+      </div>
+
+      <!-- steps -->
+      <ol class="proc-list">
+
+        <li class="reveal proc-item" style="--d:0ms">
+          <span class="proc-dot">1</span>
+          <div class="proc-card">
+            <div class="proc-head">
+              <span class="proc-ic"><svg viewBox="0 0 24 24" class="h-[18px] w-[18px]" fill="none" stroke="#0A2E24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+              <h3 class="proc-title">Field visit</h3>
+            </div>
+            <ul class="proc-pts">
+              <li>We visit your plot and measure it</li>
+              <li>We check soil, access and site conditions</li>
+              <li>We listen to your needs and budget</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="reveal proc-item" style="--d:100ms">
+          <span class="proc-dot">2</span>
+          <div class="proc-card">
+            <div class="proc-head">
+              <span class="proc-ic"><svg viewBox="0 0 24 24" class="h-[18px] w-[18px]" fill="none" stroke="#0A2E24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17L17 3l4 4L7 21H3z"/><path d="M14 6l4 4"/></svg></span>
+              <h3 class="proc-title">Design</h3>
+            </div>
+            <ul class="proc-pts">
+              <li>Plan and layout made for your plot</li>
+              <li>Design fits your budget and family needs</li>
+              <li>Changes made until you are happy</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="reveal proc-item" style="--d:200ms">
+          <span class="proc-dot">3</span>
+          <div class="proc-card">
+            <div class="proc-head">
+              <span class="proc-ic"><svg viewBox="0 0 24 24" class="h-[18px] w-[18px]" fill="none" stroke="#0A2E24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg></span>
+              <h3 class="proc-title">Cost estimation</h3>
+            </div>
+            <ul class="proc-pts">
+              <li>Itemised estimate for material and labour</li>
+              <li>No hidden charges</li>
+              <li>Timeline agreed before work starts</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="reveal proc-item" style="--d:300ms">
+          <span class="proc-dot">4</span>
+          <div class="proc-card">
+            <div class="proc-head">
+              <span class="proc-ic"><svg viewBox="0 0 24 24" class="h-[18px] w-[18px]" fill="none" stroke="#0A2E24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg></span>
+              <h3 class="proc-title">Construction</h3>
+            </div>
+            <ul class="proc-pts">
+              <li>Experienced labour team on site</li>
+              <li>Quality materials, built exactly to the design</li>
+              <li>Regular progress updates until handover</li>
+            </ul>
+          </div>
+        </li>
+
+      </ol>
+    </div>
+  </div>
+</section>
+
 <!-- ================= CONTACT CTA ================= -->
 <section id="contact" class="scroll-mt-20 bg-lime text-forest">
   <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 px-5 py-16 sm:px-8 md:flex-row md:items-center lg:py-20">
@@ -593,16 +674,17 @@
       <p class="text-base leading-relaxed sm:text-lg">Tell us about your plot and your budget. We will come back with a clear plan and estimate.</p>
     </div>
     <div class="reveal flex w-full flex-col gap-4 sm:w-auto sm:flex-row" style="--d:150ms">
-      <a href="tel:+977XXXXXXXXXX" class="rounded-full bg-forest px-8 py-4 text-center text-base font-bold text-lime transition hover:-translate-y-0.5 hover:bg-forest-900">Call [YOUR PHONE]</a>
+      <!-- FIX: real phone number in the tel: link -->
+      <a href="tel:+9779841208505" class="rounded-full bg-forest px-8 py-4 text-center text-base font-bold text-lime transition hover:-translate-y-0.5 hover:bg-forest-900">Call 9841208505</a>
       <a href="mailto:you@example.com" class="rounded-full border-2 border-forest px-8 py-3.5 text-center text-base font-bold transition hover:bg-forest hover:text-lime">Send a message</a>
     </div>
   </div>
 </section>
 
-<!-- ================= TEAM (scroll story: Founder, then Co-Founder, in the same place) =================
-     To add another person, copy one <article class="team-slide"> block. Everything else adjusts itself. -->
+<!-- ================= TEAM (scroll story: Founder, GM, then Supervisor, in the same place) =================
+     To add another person, copy one <article class="team-slide"> block (change the 01/02/03 numbers and data-label). Everything else adjusts itself. -->
 <section id="team" class="team bg-white text-forest" aria-labelledby="teamTitle">
-  <div class="team-track" style="--n:2">
+  <div class="team-track" style="--n:3">
     <div class="team-sticky">
       <div class="team-inner mx-auto w-full max-w-6xl px-5 sm:px-8">
 
@@ -617,12 +699,13 @@
 
         <div class="team-slides">
 
+        <!-- ===== 01 FOUNDER ===== -->
         <article class="team-slide" data-label="Founder" data-pos="active">
           <span class="team-num" aria-hidden="true">01</span>
 
           <figure class="team-photo">
             <!-- PHOTO: replace the placeholder div with  <img src="assets/founder.jpg" alt="Founder, AK Nirman Sewa">  (portrait photo, 4:5 works best) -->
-            <div class="team-photo-ph">FOUNDER PHOTO</div>
+            <div class="team-photo-ph"><img src="image/mohan.jpg" alt=""></div>
             <figcaption class="team-badge">FOUNDER</figcaption>
           </figure>
 
@@ -636,7 +719,7 @@
             <div class="team-body">
               <p class="team-intro">[Write 2 to 3 lines about the founder: experience, what they do at AK Nirman Sewa, and what matters to them in every project.]</p>
               <ul class="team-contact">
-                <li><a href="mob:+977 9841208505 "><span class="team-ci"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span>[9841208505]</span></a></li>
+                <li><a href="tel:+9779841208505"><span class="team-ci"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span>9841208505</span></a></li>
                 <li><a href="mailto:you@example.com"><span class="team-ci"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><span>[EMAIL]</span></a></li>
                 <li><span class="team-row"><span class="team-ci"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span>Dhulikhel, Kavre, Nepal</span></span></li>
               </ul>
@@ -645,27 +728,57 @@
         </article>
 
 
-        <article class="team-slide" data-label="Co-Founder" data-pos="after">
+        <!-- ===== 02 GM (GENERAL MANAGER) ===== -->
+        <article class="team-slide" data-label="GM" data-pos="after">
           <span class="team-num" aria-hidden="true">02</span>
 
           <figure class="team-photo">
-            <!-- PHOTO: replace the placeholder div with  <img src="assets/cofounder.jpg" alt="Co-Founder, AK Nirman Sewa">  (portrait photo, 4:5 works best) -->
-            <div class="team-photo-ph"><img src="" alt=""></div>
-            <figcaption class="team-badge">GM General manager</figcaption>
+            <!-- PHOTO: replace the placeholder div with  <img src="assets/gm.jpg" alt="General Manager, AK Nirman Sewa">  (portrait photo, 4:5 works best) -->
+            <div class="team-photo-ph">GM PHOTO</div>
+            <figcaption class="team-badge">GM · GENERAL MANAGER</figcaption>
           </figure>
 
           <div class="team-info">
             <div class="team-head">
-              <span class="team-role">02 &nbsp;/&nbsp; GM General manager</span>
+              <span class="team-role">02 &nbsp;/&nbsp; GM &middot; GENERAL MANAGER</span>
               <h3 class="team-name">[Aman sutar karki]</h3>
-              <p class="team-pos">GM, AK Nirman Sewa</p>
+              <p class="team-pos">General Manager, AK Nirman Sewa</p>
             </div>
 
             <div class="team-body">
-              <p class="team-intro">[Write 2 to 3 lines about the co-founder: experience, what they do at AK Nirman Sewa, and what matters to them in every project.]</p>
+              <p class="team-intro">[Write 2 to 3 lines about the general manager: experience, what they look after at AK Nirman Sewa, and what matters to them in every project.]</p>
               <ul class="team-contact">
-                <li><a href="mob:+977 9861132286"><span class="team-ci"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span>[9861132286]</span></a></li>
+                <li><a href="tel:+9779861132286"><span class="team-ci"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span>9861132286</span></a></li>
                 <li><a href="mailto:you@example.com"><span class="team-ci"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><span>[EMAIL]</span></a></li>
+                <li><span class="team-row"><span class="team-ci"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span>Dhulikhel, Kavre, Nepal</span></span></li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+
+        <!-- ===== 03 SUPERVISOR ===== -->
+        <article class="team-slide" data-label="Supervisor" data-pos="after">
+          <span class="team-num" aria-hidden="true">03</span>
+
+          <figure class="team-photo">
+            <!-- PHOTO: replace the placeholder div with  <img src="assets/supervisor.jpg" alt="Supervisor, AK Nirman Sewa">  (portrait photo, 4:5 works best) -->
+            <div class="team-photo-ph"><img src="image/amin.jpg" alt=""></div>
+            <figcaption class="team-badge">SUPERVISOR</figcaption>
+          </figure>
+
+          <div class="team-info">
+            <div class="team-head">
+              <span class="team-role">03 &nbsp;/&nbsp; SUPERVISOR</span>
+              <h3 class="team-name">ER.Amin sutar karki</h3>
+              <p class="team-pos">Site Supervisor, AK Nirman Sewa</p>
+            </div>
+
+            <div class="team-body">
+              <p class="team-intro">[Write 2 to 3 lines about the supervisor: experience, how they run the site, and how they make sure work is done to the design and quality.]</p>
+              <ul class="team-contact">
+                <li><a href="tel:+977 9818904254"><span class="team-ci"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span>+977 9818904254</span></a></li>
+                <li><a href="mailto:amin00civil2020@kcc.edu.np"><span class="team-ci"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><span>amin00civil2020@kcc.edu.np</span></a></li>
                 <li><span class="team-row"><span class="team-ci"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span>Dhulikhel, Kavre, Nepal</span></span></li>
               </ul>
             </div>
@@ -793,7 +906,7 @@
     items.forEach(function (el) { el.classList.add('is-visible'); });
   }
 
-  // 4) Project filter (All / House / Road)
+  // 4) Project filter (All / House / School / Road)
   var filterBtns = document.querySelectorAll('.filter-btn');
   var projects = document.querySelectorAll('.proj');
   filterBtns.forEach(function (btn) {
@@ -867,7 +980,7 @@
   }
 
   // 7) Team scroll story: the section stays pinned while you scroll,
-  //    and the person changes (Founder -> Co-Founder). Scroll back up to go back.
+  //    and the person changes (Founder -> GM -> Supervisor). Scroll back up to go back.
   (function () {
     var section = document.getElementById('team');
     if (!section || reduce) return;                  // reduced motion: simple stacked layout

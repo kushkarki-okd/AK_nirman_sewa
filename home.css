@@ -932,3 +932,114 @@ html.intro-hold .wa-fab { animation-play-state: paused; }
   .team.is-pinned .team-inner { padding-top: 6rem; padding-bottom: 4.5rem; }
   .team.is-pinned .team-cue { bottom: 1.4rem; font-size: 12px; }
 }
+
+/* ==========================================================
+   Our Procedure section (dark green vertical timeline)
+   ========================================================== */
+.proc-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* vertical line running through the number circles */
+.proc-list::before {
+  content: "";
+  position: absolute;
+  left: 21px;
+  top: 22px;
+  bottom: 22px;
+  width: 2px;
+  background: #C8F169;
+  opacity: 0.35;
+}
+.proc-item {
+  position: relative;
+  display: flex;
+  gap: 1.1rem;
+}
+.proc-dot {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  display: flex;
+  height: 44px;
+  width: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #C8F169;
+  color: #0A2E24;
+  font-family: 'Montserrat', system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  box-shadow: 0 0 0 4px #0A2E24;     /* hides the line behind the circle */
+}
+.proc-card {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #1C5442;
+  border-radius: 1.1rem;
+  background: #0F3A2E;
+  padding: 1.1rem 1.25rem;
+  transition: transform 0.35s var(--ease-out), border-color 0.35s;
+}
+.proc-card:hover {
+  transform: translateX(6px);
+  border-color: #C8F169;
+}
+.proc-head {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.65rem;
+}
+.proc-ic {
+  display: flex;
+  height: 32px;
+  width: 32px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #C8F169;
+}
+.proc-title {
+  font-family: 'Montserrat', system-ui, sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fff;
+}
+.proc-pts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.proc-pts li {
+  position: relative;
+  padding-left: 1.15rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: #A8CBBC;
+}
+.proc-pts li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.55em;
+  height: 7px;
+  width: 7px;
+  border-radius: 50%;
+  background: #C8F169;
+}
+
+@media (max-width: 480px) {
+  .proc-item { gap: 0.85rem; }
+  .proc-card { padding: 1rem; }
+}

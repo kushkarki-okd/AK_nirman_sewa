@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aknirmansewa.com.np/sitemap.xml

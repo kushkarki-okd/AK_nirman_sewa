@@ -3,6 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ALWAYS OPEN AT HOME: every reload / re-open starts from the top -->
+<script>
+(function () {
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';   // don't restore old scroll position
+  // remove #services, #contact etc. from the address so the browser doesn't jump there
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  function toTop() { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); }
+  document.addEventListener('DOMContentLoaded', toTop);
+  window.addEventListener('pageshow', toTop);   // also when coming back with the back button
+})();
+</script>
 <title>Construction Company in Dhulikhel, Kavre | AK Nirman Sewa</title>
 <meta name="description" content="AK Nirman Sewa is a construction company in Dhulikhel, Kavre (Estd. 2070 BS) offering house construction, renovation, civil works, estimation and supervision across Kavrepalanchok.">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -322,7 +333,7 @@
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-lime focus:px-5 focus:py-3 focus:font-bold focus:text-forest">Skip to content</a>
 
 <!-- ================= TOP INFO BAR ================= -->
-<div class="bg-forest-900 text-[13px] text-mist">
+<div class="bg-forest-900 text-[0.8125rem] text-mist">
   <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-5 py-2.5 sm:px-8">
     <span>Dhulikhel, Kavre, Nepal</span>
     <span>Call <a href="tel:+9779841208505" class="hover:text-lime">9841208505</a> &nbsp;·&nbsp; Mohan Karki</span>
@@ -334,7 +345,7 @@
   <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
 
     <!-- LOGO (animated mark + live-text wordmark). FIX: id="top" removed from here -->
-    <a href="#top" class="flex items-center gap-3" aria-label="AK Nirman Sewa, home">
+    <a href="#top" class="flex shrink-0 items-center gap-2 whitespace-nowrap sm:gap-3" aria-label="AK Nirman Sewa, home">
       <svg viewBox="50 30 500 365" class="logo-mark h-11 w-auto sm:h-[52px]" style="--logo-cut:#0A2E24" role="img" aria-label="AK Nirman Sewa logo mark">
         <g class="a-chimney"><rect x="404" y="70" width="36" height="64" rx="4" fill="#3FB950"/></g>
         <g class="a-roof"><path d="M60,206 L300,44 L540,206 L512,234 L300,92 L88,234 Z" transform="translate(0 6)" fill="url(#limeGrad)"/></g>
@@ -342,13 +353,13 @@
         <g class="a-shovel"><g transform="translate(300 294) scale(0.9)"><g transform="rotate(-45)" fill="url(#limeGrad)"><path d="M0 -134 C23 -117 31 -90 31 -58 Q31 -47 20 -47 L-20 -47 Q-31 -47 -31 -58 C-31 -90 -23 -117 0 -134 Z"/><path d="M0 -118 L0 -52" stroke="#0A2E24" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-11 -48 L-6 -18 L6 -18 L11 -48 Z"/><rect x="-9" y="-22" width="18" height="8" rx="3"/><rect x="-4.5" y="-16" width="9" height="112" rx="3"/><path d="M-4 90 L-17 106 L-17 126 M4 90 L17 106 L17 126" fill="none" stroke="#3FB950" stroke-width="8" stroke-linejoin="round"/><rect x="-26" y="120" width="52" height="16" rx="8"/></g></g></g>
       </svg>
       <span class="flex flex-col gap-1">
-        <span class="font-display text-base font-extrabold leading-none tracking-[0.06em] sm:text-[22px]">AK <span class="text-lime">NIRMAN</span> SEWA</span>
-        <span class="font-display text-[8px] font-semibold leading-none tracking-[0.3em] text-mist sm:text-[10px]">CONSTRUCTION SERVICES</span>
+        <span class="font-display text-base font-extrabold leading-none tracking-[0.06em] sm:text-[1.375rem]">AK <span class="text-lime">NIRMAN</span> SEWA</span>
+        <span class="font-display text-[0.5rem] font-semibold leading-none tracking-[0.3em] text-mist sm:text-[0.625rem]">CONSTRUCTION SERVICES</span>
       </span>
     </a>
 
     <!-- desktop nav -->
-    <nav class="hidden items-center gap-8 text-[15px] font-semibold md:flex" aria-label="Main">
+    <nav class="hidden items-center gap-5 whitespace-nowrap text-[0.9375rem] font-semibold lg:flex xl:gap-8" aria-label="Main">
       <a href="#top" class="nav-link">Home</a>
       <a href="#services" class="nav-link">Services</a>
       <a href="#projects" class="nav-link">Projects</a>
@@ -358,14 +369,14 @@
     </nav>
 
     <!-- mobile menu button -->
-    <button id="menuBtn" type="button" class="flex h-11 w-11 items-center justify-center rounded-xl border border-forest-700 md:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+    <button id="menuBtn" type="button" class="flex h-11 w-11 items-center justify-center rounded-xl border border-forest-700 lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
       <svg id="iconOpen" viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="#C8F169" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       <svg id="iconClose" viewBox="0 0 24 24" class="hidden h-6 w-6" fill="none" stroke="#C8F169" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
   </div>
 
   <!-- mobile menu -->
-  <nav id="mobileMenu" class="mobile-menu md:hidden" aria-label="Mobile">
+  <nav id="mobileMenu" class="mobile-menu lg:hidden" aria-label="Mobile">
     <div class="flex flex-col gap-1 px-5 pb-6 pt-2 text-base font-semibold">
       <a href="#top" class="rounded-xl px-3 py-3 hover:bg-forest-800">Home</a>
       <a href="#services" class="rounded-xl px-3 py-3 hover:bg-forest-800">Services</a>
@@ -404,12 +415,12 @@
 
   <div class="relative z-10 mx-auto flex min-h-[560px] max-w-6xl items-center px-5 pb-28 pt-16 sm:px-8 lg:min-h-[640px]">
     <div class="hero-text flex max-w-2xl flex-col gap-6">
-      <p class="hero-in flex items-center gap-3 font-display text-[11px] font-bold tracking-[0.25em] text-lime sm:text-[13px]" style="--d:0ms">
+      <p class="hero-in flex items-center gap-3 font-display text-[0.6875rem] font-bold tracking-[0.25em] text-lime sm:text-[0.8125rem]" style="--d:0ms">
         <span class="block h-2.5 w-2.5 shrink-0 rotate-45 bg-lime"></span>
         CONSTRUCTION COMPANY IN DHULIKHEL, KAVRE &nbsp;·&nbsp; ESTD. 2070 BS
       </p>
 
-      <h1 id="heroTitle" lang="ne" class="hero-in font-display text-[38px] font-extrabold leading-[1.06] tracking-tight sm:text-6xl lg:text-7xl" style="--d:120ms">
+      <h1 id="heroTitle" lang="ne" class="hero-in font-display text-[2.375rem] font-extrabold leading-[1.06] tracking-tight sm:text-6xl lg:text-7xl" style="--d:120ms">
         विश्वासको जगमा<br>गुणस्तरीय <span class="text-lime">निर्माणको प्रतिबद्धता</span>
       </h1>
 
@@ -427,7 +438,7 @@
 
 <!-- ================= TRUST STRIP ================= -->
 <section class="overflow-hidden bg-lime text-forest" aria-label="Company details">
-  <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-5 py-5 font-display text-[13px] font-bold tracking-[0.15em] sm:flex-row sm:px-8 sm:text-sm">
+  <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-5 py-5 font-display text-[0.8125rem] font-bold tracking-[0.15em] sm:flex-row sm:px-8 sm:text-sm">
     <span>ESTD. 2070 BS</span>
     <span class="hidden h-2 w-2 rotate-45 bg-forest sm:block"></span>
     <span>DHULIKHEL, KAVRE</span>
@@ -442,8 +453,8 @@
 
     <div class="reveal mx-auto flex max-w-xl flex-col items-center gap-3 text-center">
       <span class="font-display text-xs font-bold tracking-[0.25em] text-[#1E7A3C]">OUR SERVICES</span>
-      <h2 id="servicesTitle" class="font-display text-3xl font-extrabold leading-tight sm:text-[42px]">Construction services in Dhulikhel &amp; Kavre</h2>
-      <p class="text-base leading-relaxed text-ink sm:text-[17px]">From house construction to civil works, we build for families and landowners in Dhulikhel and across Kavrepalanchok.</p>
+      <h2 id="servicesTitle" class="font-display text-3xl font-extrabold leading-tight sm:text-[2.625rem]">what Ak Nirman sewa build</h2>
+      <p class="text-base leading-relaxed text-ink sm:text-[1.0625rem]">From house construction to civil works, we build for families and landowners in Dhulikhel and across Kavrepalanchok.</p>
     </div>
 
     <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -453,7 +464,7 @@
           <svg viewBox="0 0 24 24" class="h-7 w-7" fill="none" stroke="#C8F169" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>
         </div>
         <h3 class="font-display text-xl font-bold">House Construction</h3>
-        <p class="text-[15px] leading-relaxed text-ink">Residential buildings planned and built from foundation to finish, for homeowners in Dhulikhel and Kavre.</p>
+        <p class="text-[0.9375rem] leading-relaxed text-ink">Residential buildings planned and built from foundation to finish, for homeowners in Dhulikhel and Kavre.</p>
       </article>
 
       <article class="reveal card" style="--d:100ms">
@@ -461,7 +472,7 @@
           <svg viewBox="0 0 24 24" class="h-7 w-7" fill="none" stroke="#C8F169" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
         </div>
         <h3 class="font-display text-xl font-bold">Renovation</h3>
-        <p class="text-[15px] leading-relaxed text-ink">Extensions, repairs and upgrades for existing homes and buildings.</p>
+        <p class="text-[0.9375rem] leading-relaxed text-ink">Extensions, repairs and upgrades for existing homes and buildings.</p>
       </article>
 
       <article class="reveal card" style="--d:200ms">
@@ -469,7 +480,7 @@
           <svg viewBox="0 0 24 24" class="h-7 w-7" fill="none" stroke="#C8F169" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>
         </div>
         <h3 class="font-display text-xl font-bold">Civil Works</h3>
-        <p class="text-[15px] leading-relaxed text-ink">Retaining walls, drainage and site works built for hilly ground.</p>
+        <p class="text-[0.9375rem] leading-relaxed text-ink">Retaining walls, drainage and site works built for hilly ground.</p>
       </article>
 
       <article class="reveal card" style="--d:300ms">
@@ -477,7 +488,7 @@
           <svg viewBox="0 0 24 24" class="h-7 w-7" fill="none" stroke="#C8F169" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M9 12h6M9 16h4"/></svg>
         </div>
         <h3 class="font-display text-xl font-bold">Estimation &amp; Supervision</h3>
-        <p class="text-[15px] leading-relaxed text-ink">Clear cost estimates and on-site supervision at every stage.</p>
+        <p class="text-[0.9375rem] leading-relaxed text-ink">Clear cost estimates and on-site supervision at every stage.</p>
       </article>
 
     </div>
@@ -490,7 +501,7 @@
 
     <div class="reveal mx-auto flex max-w-xl flex-col items-center gap-3 text-center">
       <span class="font-display text-xs font-bold tracking-[0.25em] text-[#1E7A3C]">WHAT WE HAVE</span>
-      <h2 id="statsTitle" class="font-display text-3xl font-extrabold leading-tight sm:text-[42px]">Our strength in numbers</h2>
+      <h2 id="statsTitle" class="font-display text-3xl font-extrabold leading-tight sm:text-[2.625rem]">Our strength in numbers</h2>
     </div>
 
     <div class="mt-12 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
@@ -526,7 +537,7 @@
     <div class="reveal flex flex-wrap items-end justify-between gap-4">
       <div class="flex flex-col gap-3">
         <span class="font-display text-xs font-bold tracking-[0.25em] text-lime">OUR WORK</span>
-        <h2 id="projectsTitle" class="font-display text-3xl font-extrabold leading-tight sm:text-[42px]">Recent construction projects</h2>
+        <h2 id="projectsTitle" class="font-display text-3xl font-extrabold leading-tight sm:text-[2.625rem]">Recent construction projects</h2>
       </div>
       <a href="#contact" class="py-2 text-base font-bold text-lime hover:underline">View all projects →</a>
     </div>
@@ -628,8 +639,8 @@
 
     <div class="reveal mx-auto flex max-w-2xl flex-col items-center gap-3 text-center">
       <span class="font-display text-xs font-bold tracking-[0.25em] text-[#1E7A3C]">WHY CHOOSE US</span>
-      <h2 id="whyTitle" class="font-display text-3xl font-extrabold leading-tight sm:text-[42px]">Why choose AK Nirman Sewa in Kavre?</h2>
-      <p class="text-base leading-relaxed text-ink sm:text-[17px]">We deliver your work on time, within a fair budget, using good materials and experienced labour.</p>
+      <h2 id="whyTitle" class="font-display text-3xl font-extrabold leading-tight sm:text-[2.625rem]">Why to choose AK Nirman Sewa ?</h2>
+      <p class="text-base leading-relaxed text-ink sm:text-[1.0625rem]">we have Over a decade of experience in residential and institutional construction, delivering quality, reliability, and excellence in every project..</p>
     </div>
 
     <div class="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
@@ -670,8 +681,8 @@
       <!-- heading (sticks on the left while you scroll the steps on desktop) -->
       <div class="reveal flex flex-col gap-3 lg:sticky lg:top-28 lg:self-start">
         <span class="font-display text-xs font-bold tracking-[0.25em] text-lime">OUR PROCEDURE</span>
-        <h2 id="processTitle" class="font-display text-3xl font-extrabold leading-tight sm:text-[42px]">How we work</h2>
-        <p class="max-w-md text-base leading-relaxed text-mist sm:text-[17px]">From the first site visit to the finished building, every step is clear.</p>
+        <h2 id="processTitle" class="font-display text-3xl font-extrabold leading-tight sm:text-[2.625rem]">How we work</h2>
+        <p class="max-w-md text-base leading-relaxed text-mist sm:text-[1.0625rem]">From the first site visit to the finished building, every step is clear.</p>
       </div>
 
       <!-- steps -->
@@ -746,7 +757,7 @@
 <section id="contact" class="scroll-mt-20 bg-lime text-forest" aria-labelledby="contactTitle">
   <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 px-5 py-16 sm:px-8 md:flex-row md:items-center lg:py-20">
     <div class="reveal flex max-w-xl flex-col gap-4">
-      <h2 id="contactTitle" class="font-display text-3xl font-extrabold leading-[1.1] sm:text-[46px]">Planning to build in Kavre?</h2>
+      <h2 id="contactTitle" class="font-display text-3xl font-extrabold leading-[1.1] sm:text-[2.875rem]">Planning to build in Kavre?</h2>
       <p class="text-base leading-relaxed sm:text-lg">Tell us about your plot and your budget. We build in Dhulikhel, Banepa, Panauti and across Kavrepalanchok, and will come back with a clear plan and estimate.</p>
     </div>
     <div class="reveal flex w-full flex-col gap-4 sm:w-auto sm:flex-row" style="--d:150ms">
@@ -794,10 +805,10 @@
             </div>
 
             <div class="team-body">
-              <p class="team-intro">[Write 2 to 3 lines about the founder: experience, what they do at AK Nirman Sewa, and what matters to them in every project.]</p>
+              <p class="team-intro">Leading the company's vision, strategic decisions, business development, and overall growth while ensuring excellence in every project.</p>
               <ul class="team-contact">
                 <li><a href="tel:+9779841208505"><span class="team-ci"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span>9841208505</span></a></li>
-                <li><a href="mailto:you@example.com"><span class="team-ci"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><span>[EMAIL]</span></a></li>
+                <li><a href="mailto:mohan3karki@gmail.com"><span class="team-ci"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><span>mohan3karki@gmail.com</span></a></li>
                 <li><span class="team-row"><span class="team-ci"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span>Dhulikhel, Kavre, Nepal</span></span></li>
               </ul>
             </div>
@@ -823,10 +834,10 @@
             </div>
 
             <div class="team-body">
-              <p class="team-intro">[Write 2 to 3 lines about the general manager: experience, what they look after at AK Nirman Sewa, and what matters to them in every project.]</p>
+              <p class="team-intro">Overseeing daily operations, managing tender submissions, coordinating material procurement, handling staff salaries, and ensuring smooth execution of construction projects</p>
               <ul class="team-contact">
                 <li><a href="tel:+9779861132286"><span class="team-ci"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span>9861132286</span></a></li>
-                <li><a href="mailto:you@example.com"><span class="team-ci"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><span>[EMAIL]</span></a></li>
+          
                 <li><span class="team-row"><span class="team-ci"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span>Dhulikhel, Kavre, Nepal</span></span></li>
               </ul>
             </div>
@@ -852,7 +863,7 @@
             </div>
 
             <div class="team-body">
-              <p class="team-intro">[Write 2 to 3 lines about the supervisor: experience, how they run the site, and how they make sure work is done to the design and quality.]</p>
+              <p class="team-intro">Supervising all construction sites, monitoring daily work progress, inspecting material quality, coordinating workers, and ensuring construction standards are maintained</p>
               <ul class="team-contact">
                 <li><a href="tel:+9779818904254"><span class="team-ci"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span>+977 9818904254</span></a></li>
                 <li><a href="mailto:amin00civil2020@kcc.edu.np"><span class="team-ci"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><span>amin00civil2020@kcc.edu.np</span></a></li>
@@ -886,14 +897,14 @@
           <svg class="h-12 w-auto sm:h-[60px]" viewBox="50 30 500 365" style="--logo-cut:#071F18" role="img" aria-label="AK Nirman Sewa logo mark"><use href="#logoMark"/></svg>
           <span class="flex flex-col gap-1">
             <span class="font-display text-xl font-extrabold leading-none tracking-[0.06em] sm:text-2xl">AK <span class="text-lime">NIRMAN</span> SEWA</span>
-            <span class="font-display text-[9px] font-semibold leading-none tracking-[0.3em] text-mist sm:text-[10px]">CONSTRUCTION SERVICES</span>
+            <span class="font-display text-[0.5625rem] font-semibold leading-none tracking-[0.3em] text-mist sm:text-[0.625rem]">CONSTRUCTION SERVICES</span>
           </span>
         </a>
-        <p class="max-w-sm text-[15px] leading-relaxed text-mist">Construction company in Dhulikhel, Kavre, serving Banepa, Panauti and Kavrepalanchok. Established 2070 BS.</p>
-        <p lang="ne" class="max-w-sm text-[15px] leading-relaxed text-mist">एके निर्माण सेवा: धुलिखेल, काभ्रेपलाञ्चोकमा घर निर्माण, मर्मत तथा सिभिल निर्माण सेवा।</p>
+        <p class="max-w-sm text-[0.9375rem] leading-relaxed text-mist">Construction company in Dhulikhel, Kavre, serving Banepa, Panauti and Kavrepalanchok. Established 2070 BS.</p>
+        <p lang="ne" class="max-w-sm text-[0.9375rem] leading-relaxed text-mist">एके निर्माण सेवा: धुलिखेल, काभ्रेपलाञ्चोकमा घर निर्माण, मर्मत तथा सिभिल निर्माण सेवा।</p>
       </div>
 
-      <div class="flex flex-col gap-1.5 text-[15px]">
+      <div class="flex flex-col gap-1.5 text-[0.9375rem]">
         <span class="mb-2 font-display text-xs font-bold tracking-[0.25em] text-lime">QUICK LINKS</span>
         <a href="#top" class="py-1.5 hover:text-lime">Home</a>
         <a href="#services" class="py-1.5 hover:text-lime">Construction Services</a>
@@ -902,16 +913,16 @@
         <a href="#contact" class="py-1.5 hover:text-lime">Contact</a>
       </div>
 
-      <div class="flex flex-col gap-1.5 text-[15px]">
+      <div class="flex flex-col gap-1.5 text-[0.9375rem]">
         <span class="mb-2 font-display text-xs font-bold tracking-[0.25em] text-lime">CONTACT</span>
         <span class="py-1.5">Dhulikhel, Kavre, Nepal</span>
         <a href="tel:+9779841208505" class="py-1.5 hover:text-lime">9841208505</a>
-        <span class="py-1.5">[YOUR EMAIL]</span>
+        <span class="py-1.5">mohan3karki@gmail.com</span>
       </div>
 
     </div>
 
-    <div class="mt-12 flex flex-col justify-between gap-2 border-t border-forest-700 pt-6 text-[13px] text-mist sm:flex-row">
+    <div class="mt-12 flex flex-col justify-between gap-2 border-t border-forest-700 pt-6 text-[0.8125rem] text-mist sm:flex-row">
       <span>© <span id="year">2026</span> AK Nirman Sewa. All rights reserved.</span>
       <span>Estd. 2070 BS</span>
     </div>
@@ -965,7 +976,7 @@
     if (e.key === 'Escape') setMenu(false);
   });
   window.addEventListener('resize', function () {
-    if (window.innerWidth >= 768) setMenu(false);
+    if (window.innerWidth >= 1024) setMenu(false);
   });
 
   // 3) Scroll reveal
@@ -1071,7 +1082,6 @@
     var n = slides.length;
     if (n < 2) return;
 
-    section.classList.add('is-pinned');
     track.style.setProperty('--n', n);
 
     function goTo(i) {                               // click a tab: scroll to that person
@@ -1092,6 +1102,7 @@
     var current = -1, ticking = false;
     function update() {
       ticking = false;
+      if (!section.classList.contains('is-pinned')) return;
       var rect = track.getBoundingClientRect();
       var total = track.offsetHeight - sticky.offsetHeight;
       var p = total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 0;
@@ -1111,8 +1122,20 @@
     }
     function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    update();
+
+    // small / landscape screens: show everyone stacked, so nothing gets cut off
+    function fit() {
+      section.classList.add('is-pinned');
+      var fits = section.querySelector('.team-inner').offsetHeight <= sticky.offsetHeight;
+      section.classList.toggle('is-pinned', fits);
+      slides.forEach(function (s) { s.removeAttribute('aria-hidden'); s.inert = false; });
+      current = -1;
+      update();
+    }
+    window.addEventListener('resize', fit);
+    window.addEventListener('load', fit);
+    if (document.fonts) document.fonts.ready.then(fit);
+    fit();
   })();
 
   // 8) Footer year

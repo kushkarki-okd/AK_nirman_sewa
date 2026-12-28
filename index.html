@@ -443,7 +443,7 @@
     <span class="hidden h-2 w-2 rotate-45 bg-forest sm:block"></span>
     <span>DHULIKHEL, KAVRE</span>
     <span class="hidden h-2 w-2 rotate-45 bg-forest sm:block"></span>
-    <span>[YOUR LICENSE / REG. NO.]</span>
+    <span>PAN: 601066407</span>
   </div>
 </section>
 
@@ -625,7 +625,7 @@
 
     <div class="reveal mx-auto flex max-w-2xl flex-col items-center gap-3 text-center">
       <span class="font-display text-xs font-bold tracking-[0.25em] text-[#1E7A3C]">WHY CHOOSE US</span>
-      <h2 id="whyTitle" class="font-display text-3xl font-extrabold leading-tight sm:text-[2.625rem]">Why to choose AK Nirman Sewa ?</h2>
+      <h2 id="whyTitle" class="font-display text-3xl font-extrabold leading-tight sm:text-[2.625rem]">Why to choose AK Nirman Sewa?</h2>
       <p class="text-base leading-relaxed text-ink sm:text-[1.0625rem]">we have Over a decade of experience in residential and institutional construction, delivering quality, reliability, and excellence in every project..</p>
     </div>
 
@@ -1102,19 +1102,30 @@
         if ('inert' in s) s.inert = i !== idx;
       });
       tabs.forEach(function (t, i) { t.setAttribute('aria-current', i === idx ? 'true' : 'false'); });
+      var touch = window.matchMedia('(pointer: coarse)').matches;   // phone / tablet
       cueText.textContent = idx < n - 1
-        ? 'Scroll down for the ' + slides[idx + 1].getAttribute('data-label')
-        : 'Scroll up for the ' + slides[idx - 1].getAttribute('data-label');
+        ? (touch ? 'Swipe up for the ' : 'Scroll down for the ') + slides[idx + 1].getAttribute('data-label')
+        : (touch ? 'Swipe down for the ' : 'Scroll up for the ') + slides[idx - 1].getAttribute('data-label');
     }
     function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
     window.addEventListener('scroll', onScroll, { passive: true });
 
-    // small / landscape screens: show everyone stacked, so nothing gets cut off
+    // every screen size stays pinned; if the content is still too tall, scale it down to fit
+    var inner = section.querySelector('.team-inner');
+    var header = document.getElementById('siteHeader');
     function fit() {
       section.classList.add('is-pinned');
-      var fits = section.querySelector('.team-inner').offsetHeight <= sticky.offsetHeight;
-      section.classList.toggle('is-pinned', fits);
-      slides.forEach(function (s) { s.removeAttribute('aria-hidden'); s.inert = false; });
+      var headerH = header ? header.offsetHeight : 0;
+      sticky.style.setProperty('--header-h', headerH + 'px');
+      inner.style.transform = inner.style.width = inner.style.maxWidth = '';
+      var room = sticky.clientHeight - headerH;
+      var scale = Math.min(1, room / inner.offsetHeight);
+      if (scale < 1) {
+        inner.style.maxWidth = 'none';
+        inner.style.width = (100 / scale) + '%';            // wider box, so it still fills the screen
+        scale = Math.min(scale, room / inner.offsetHeight);
+        inner.style.transform = 'scale(' + scale.toFixed(3) + ')';
+      }
       current = -1;
       update();
     }
